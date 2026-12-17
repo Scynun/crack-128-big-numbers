@@ -6,9 +6,11 @@
 
 Fastest-Python factorer for batches of up to 128 integers below 2^62:
 remainder-tree stripping of all prime factors up to 10000, tiered
-deterministic Miller-Rabin, exact square/cube checks, and phased
-CRT-packed Pollard-Brent rho that hands hard survivors to single
-Brent walks without repeating work.
+deterministic Miller-Rabin below 2.16e12 and Baillie-PSW (exact
+below 2^64) above it, exact square/cube checks, and Pollard-Brent
+rho with a gcd every 128 steps. CRT-packing several rho walks into
+one big-int step was measured slower than single walks, so each
+composite piece gets its own walk.
 
 ## Run it
 
